@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Development | Mikajy</title>
+    <link rel="icon" type="image/png" href="../images/izy.png" />
+    <style>
+      :root {
+        --blue: #0645d9;
+        --blue-dark: #071629;
+        --blue-card: #0d223b;
+        --cyan: #00c8ff;
+        --text-light: #a9bfd4;
+        --white: #ffffff;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--blue-dark);
+        color: var(--white);
+        line-height: 1.6;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 22px 8%;
+        background: #061222;
+        border-bottom: 1px solid rgba(0, 200, 255, 0.2);
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+      }
+
+      .logo img {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--cyan);
+      }
+
+      .logo h2 {
+        margin-left: 10px;
+        font-size: 26px;
+        color: white;
+      }
+
+      .logo span {
+        color: var(--cyan);
+      }
+
+      nav {
+        display: flex;
+        gap: 25px;
+        flex-wrap: wrap;
+      }
+
+      nav a {
+        color: var(--white);
+        text-decoration: none;
+        transition: 0.3s;
+      }
+
+      nav a:hover,
+      nav a.active {
+        color: var(--cyan);
+      }
+
+      .hero {
+        text-align: center;
+        padding: 85px 20px 65px;
+        background:
+          linear-gradient(rgba(7, 22, 41, 0.88), rgba(7, 22, 41, 0.96)),
+          url("../images/web.jpg") center/cover no-repeat;
+      }
+
+      .hero span {
+        color: var(--cyan);
+        font-weight: bold;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      .hero h1 {
+        font-size: clamp(32px, 5vw, 52px);
+        margin: 12px 0;
+      }
+
+      .hero p {
+        max-width: 700px;
+        margin: auto;
+        color: var(--text-light);
+      }
+
+      .projects {
+        width: 85%;
+        max-width: 1150px;
+        margin: 65px auto;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 35px;
+      }
+
+      .section-title h2 {
+        font-size: 32px;
+        margin-bottom: 8px;
+      }
+
+      .section-title h2 span {
+        color: var(--cyan);
+      }
+
+      .section-title p {
+        color: var(--text-light);
+      }
+
+      .project-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+      }
+
+      .project-card {
+        background: var(--blue-card);
+        border: 1px solid rgba(0, 200, 255, 0.15);
+        border-radius: 15px;
+        overflow: hidden;
+        transition: 0.3s;
+      }
+
+      .project-card:hover {
+        transform: translateY(-8px);
+        border-color: var(--cyan);
+        box-shadow: 0 10px 30px rgba(0, 200, 255, 0.12);
+      }
+
+      .project-card img {
+        width: 100%;
+        height: 190px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .project-info {
+        padding: 22px;
+      }
+
+      .project-info h3 {
+        color: var(--cyan);
+        margin-bottom: 10px;
+      }
+
+      .project-info p {
+        color: var(--text-light);
+        font-size: 14px;
+        margin-bottom: 15px;
+      }
+
+      .tag {
+        display: inline-block;
+        background: rgba(0, 200, 255, 0.1);
+        color: var(--cyan);
+        padding: 5px 10px;
+        margin: 3px;
+        border-radius: 5px;
+        font-size: 12px;
+      }
+
+      .skills {
+        background: #0a1c31;
+        padding: 45px 20px;
+        text-align: center;
+      }
+
+      .skills h2 {
+        margin-bottom: 20px;
+      }
+
+      .skill-list {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .skill-list span {
+        border: 1px solid var(--cyan);
+        color: var(--cyan);
+        padding: 9px 18px;
+        border-radius: 25px;
+      }
+
+      .back {
+        text-align: center;
+        padding: 45px 15px 60px;
+      }
+
+      .back a {
+        display: inline-block;
+        padding: 13px 25px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, var(--blue), #008cff);
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      .back a:hover {
+        transform: translateY(-4px);
+      }
+
+      footer {
+        text-align: center;
+        padding: 22px;
+        background: #061222;
+        color: var(--text-light);
+        font-size: 14px;
+      }
+
+      @media (max-width: 600px) {
+        header {
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        nav {
+          justify-content: center;
+          gap: 15px;
+        }
+
+        .projects {
+          width: 90%;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="logo">
+        <img src="../images/izy.png" alt="Mikajy Logo" />
+        <h2><span>M</span>ikajy</h2>
+      </div>
+
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="web.html" class="active">Web</a>
+        <a href="mobile.html">Mobile</a>
+        <a href="autre.html">Other Services</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span>My Services</span>
+      <h1>Web Development</h1>
+      <p>
+        I create modern, responsive and professional websites adapted to the
+        needs of businesses and individuals.
+      </p>
+    </section>
+
+    <section class="projects">
+      <div class="section-title">
+        <h2>My Web <span>Projects</span></h2>
+        <p>Some projects and applications I have worked on.</p>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card">
+          <img src="../images/biblio.jpg" alt="Library management application" />
+          <div class="project-info">
+            <h3>Library Management System</h3>
+            <p>
+              A web application for managing books, members, borrowing and
+              returning operations.
+            </p>
+            <span class="tag">PHP</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">HTML/CSS</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <img src="../images/01.jpg" alt="MediTrack application" />
+          <div class="project-info">
+            <h3>MediTrack</h3>
+            <p>
+              A medical management application covering patients, appointments,
+              consultations and prescriptions.
+            </p>
+            <span class="tag">CodeIgniter 4</span>
+            <span class="tag">PHP</span>
+            <span class="tag">MySQL</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <img src="../images/station01.jpg" alt="Inventory management application" />
+          <div class="project-info">
+            <h3>Invento – Stock Management</h3>
+            <p>
+              A stock management project designed for a gas station, including
+              fuel stocks, sales and pump counters.
+            </p>
+            <span class="tag">React</span>
+            <span class="tag">Laravel</span>
+            <span class="tag">MySQL</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <img src="../images/sv.jpg" alt="WordPress website" />
+          <div class="project-info">
+            <h3>Business Website</h3>
+            <p>
+              Creation and customization of a professional showcase website
+              using WordPress.
+            </p>
+            <span class="tag">WordPress</span>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="skills">
+      <h2>Technologies I Use</h2>
+      <div class="skill-list">
+        <span>HTML5</span>
+        <span>CSS3</span>
+        <span>JavaScript</span>
+        <span>React.js</span>
+        <span>PHP</span>
+        <span>Laravel</span>
+        <span>MySQL</span>
+        <span>WordPress</span>
+      </div>
+    </section>
+
+    <div class="back">
+      <a href="../index.html">← Back to Home</a>
+    </div>
+
+    <footer>
+      <p>© 2026 Mikajy Sedinah. All Rights Reserved.</p>
+    </footer>
+  </body>
+</html>
